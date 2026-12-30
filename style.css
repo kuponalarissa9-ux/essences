@@ -193,3 +193,4 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .avalider{display:block;width:100%;margin-top:12px;background:linear-gradient(135deg,#C6A15B,#A9852F);color:#fff;text-align:center;padding:14px;border-radius:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;}
 .ares .pcard{width:100%;}
 .awhy{font-size:13px;color:#6E5B3E;background:#F3E7C8;border:1px solid var(--goldsoft);border-radius:12px;padding:9px 13px;margin-top:8px;line-height:1.45;}
+.asous{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#8A5A12;background:#FBE3B0;border:1px solid var(--goldsoft);border-radius:999px;padding:4px 12px;}

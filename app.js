@@ -2736,8 +2736,15 @@ function agentResultats() {
     if (a.force === 'Équilibré' && p.sillage.segs >= 3 && p.sillage.segs <= 4) x.score += 1;
   });
   pool.sort((x, y) => (y.score - x.score) || (y.p.tenue.segs - x.p.tenue.segs));
-  const bons = pool.filter(x => x.score > 0).slice(0, 5);
-  const choix = bons.length ? bons : pool.slice(0, 3);
+  const bSel = BUDGETS[a.budget];
+  pool.forEach(x => { const pe = prixEUR(x.p); x.sousBudget = !!(bSel && pe != null && pe < bSel[0]); });
+  const bons = pool.filter(x => !x.sousBudget && x.score > 0).slice(0, 5);
+  let choix = bons;
+  if (bons.length < 3) {
+    choix = bons.slice();
+    for (const x of pool) { if (choix.length >= 3) break; if (x.sousBudget && !choix.includes(x)) choix.push(x); }
+    if (!choix.length) choix = pool.filter(x => !x.sousBudget).slice(0, 3);
+  }
   let intro;
   if (!pool.length) intro = 'Honnêtement : aucun parfum du catalogue ne passe tous vos filtres, surtout les notes à éviter. Élargissez un critère — par exemple les notes exclues — et je vous trouverai de vraies options.';
   else if (!bons.length) intro = 'Aucun parfum ne coche toutes vos cases : voici les plus proches de votre demande, en toute honnêteté. Pour un match parfait, desserrez un critère (le budget, le plus souvent).';
@@ -2745,7 +2752,8 @@ function agentResultats() {
   ag.log.push({ qui: 'bot', txt: intro });
   choix.forEach(x => {
     const pourquoi = (x.p.inspire ? 'Version inspirée, annoncée comme telle. ' : '') + (x.raisons.length ? 'Pourquoi pour vous : ' + [...new Set(x.raisons)].slice(0, 3).join(' · ') + '.' : 'Le plus proche de votre demande parmi le catalogue.');
-    ag.log.push({ html: `<div class="ares">${carteParfum(x.p)}<div class="awhy">${pourquoi}</div></div>` });
+    const mention = x.sousBudget ? `<div class="asous">En dessous de ton budget</div>` : '';
+    ag.log.push({ html: `<div class="ares">${carteParfum(x.p)}${mention}<div class="awhy">${pourquoi}</div></div>` });
   });
   if (a.pour === 'À offrir') ag.log.push({ qui: 'bot', txt: 'Pour un cadeau, la règle d’or : offrez un parfum déjà aimé, ou un décant découverte avant le grand flacon. Les fiches indiquent les boutiques officielles, échantillons souvent offerts.' });
 }
