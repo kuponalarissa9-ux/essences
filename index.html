@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESSENCES — Le monde de la parfumerie</title>
-<meta name="description" content="ESSENCES : fiches parfums avec leurs vraies photos, notes de tête, cœur et fond, adresses à Paris avec itinéraires Plans, les nez, les conseils — et le marché des inspirés, dit comme tel.">
+<meta name="description" content="ESSENCES : le catalogue parfum du monde entier — fiches vérifiées avec vraies photos, notes de tête, cœur et fond, liens d’achat directs, un spécialiste parfum intégré, les nez, les conseils — et le marché des inspirés, dit comme tel.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,6 +34,21 @@
       <p>Dix ans après sa création, le parfum cristal continue de dominer les conversations.</p>
       <div class="cta">Lire l’article &nbsp;→</div>
     </a>
+
+    <div class="goldcard" style="margin-top:18px">
+      <button class="row" onclick="openAgent()">
+        <span class="ic">✦</span>
+        <span><span class="t">Mon spécialiste parfum</span>
+        <span class="s" style="display:block">Quelques questions, et il vous propose le parfum juste — fiche, prix et lien d’achat vérifiés.</span></span>
+        <span class="price">→</span>
+      </button>
+      <button class="row" onclick="goTab('parfums')">
+        <span class="ic">❧</span>
+        <span><span class="t">Explorer le monde</span>
+        <span class="s" style="display:block">36 parfums, 34 maisons, 5 régions : Europe, Moyen-Orient, Asie, Amériques, Afrique.</span></span>
+        <span class="price">→</span>
+      </button>
+    </div>
 
     <div class="secttl"><h2>Nouveautés</h2><button class="more" onclick="goTab('parfums')">Tout voir</button></div>
     <div class="nouv">
@@ -99,20 +114,22 @@
   <section class="view" id="view-parfums">
     <div class="topspace"></div>
     <div class="pagehead"><span></span><span class="ttl">Fiches parfums</span><span></span></div>
-    <div class="bigtitle">Les parfums</div>
-    <div class="sub">Les icônes des maisons et leurs inspirés, présentés au même niveau — chacun dit pour ce qu’il est.</div>
+    <div class="bigtitle">Les parfums du monde</div>
+    <div class="sub">Grandes maisons, niche, parfumerie du Moyen-Orient, d’Asie, des Amériques et d’Afrique — chaque fiche vérifiée, chaque inspiré dit comme tel.</div>
     <div class="searchbar">
       <span>⌕</span>
-      <input type="search" placeholder="Un parfum, une note, une maison…" oninput="renderListe(this.value)" aria-label="Rechercher dans les fiches">
+      <input type="search" placeholder="Un parfum, une note, une maison, un pays…" oninput="renderListe(this.value)" aria-label="Rechercher dans les fiches">
     </div>
+    <div id="explorer"></div>
     <div class="plist" id="liste-parfums" style="margin-top:16px"></div>
     <p class="fineprint">Photos : les vrais flacons, photographiés par les marques et leurs distributeurs. Prix relevés le 30 décembre 2026.</p>
   </section>
 
-  <!-- ============ FICHE / PORTER / ADRESSES (rendus par app.js) ============ -->
+  <!-- ============ FICHE / PORTER / ADRESSES / AGENT (rendus par app.js) ============ -->
   <section class="view dark" id="view-fiche"></section>
   <section class="view" id="view-porter"></section>
   <section class="view" id="view-adresses"></section>
+  <section class="view" id="view-agent"></section>
 
   <!-- ============ LES NEZ ============ -->
   <section class="view" id="view-nez">
@@ -122,51 +139,9 @@
       <div class="bigtitle" style="padding:8px 0 0">Parfumeurs et influenceurs</div>
     </div>
     <div class="secttl"><h2>Les nez</h2><span class="more">Tous les nez</span></div>
-    <div>
-      <div class="nezcard">
-        <span class="mono">FK</span>
-        <span><span class="nn">Francis Kurkdjian</span>
-        <span class="nr" style="display:block">Maison Francis Kurkdjian · Dior</span>
-        <span class="nd" style="display:block">Fondateur de sa maison et directeur de la création parfum de Dior. Baccarat Rouge 540, Le Mâle.</span></span>
-        <button class="follow on" onclick="toggleFollow(this,'kurkdjian')">Suivi</button>
-      </div>
-      <div class="nezcard">
-        <span class="mono">DR</span>
-        <span><span class="nn">Dominique Ropion</span>
-        <span class="nr" style="display:block">Parfumeur · IFF</span>
-        <span class="nd" style="display:block">Grand nez contemporain : Portrait of a Lady (Frédéric Malle), Alien (Mugler).</span></span>
-        <button class="follow" onclick="toggleFollow(this,'ropion')">Suivre</button>
-      </div>
-      <div class="nezcard">
-        <span class="mono">CN</span>
-        <span><span class="nn">Christine Nagel</span>
-        <span class="nr" style="display:block">Parfumeur · Hermès</span>
-        <span class="nd" style="display:block">Nez d’Hermès depuis 2016 : Twilly d’Hermès, H24, Terre d’Hermès Eau Givrée.</span></span>
-        <button class="follow" onclick="toggleFollow(this,'nagel')">Suivre</button>
-      </div>
-      <div class="nezcard">
-        <span class="mono">JP</span>
-        <span><span class="nn">Jacques Polge</span>
-        <span class="nr" style="display:block">Chanel · 1978 – 2015</span>
-        <span class="nd" style="display:block">Parfumeur de Chanel près de quarante ans : Coco, Allure, Bleu de Chanel, Chance.</span></span>
-        <button class="follow" onclick="toggleFollow(this,'polge')">Suivre</button>
-      </div>
-    </div>
+    <div id="nez-parfumeurs"></div>
     <div class="secttl"><h2>Les voix à suivre</h2><span class="more">Explorer</span></div>
-    <div style="padding-bottom:26px">
-      <div class="nezcard">
-        <span class="mono goldb">J</span>
-        <span><span class="nn">Jeremy Fragrance</span>
-        <span class="nd" style="display:block">Créateur de contenu parfum · YouTube & Instagram</span></span>
-        <button class="follow" onclick="toggleFollow(this,'jeremy')">Suivre</button>
-      </div>
-      <div class="nezcard">
-        <span class="mono goldb">D</span>
-        <span><span class="nn">Demi Rawling</span>
-        <span class="nd" style="display:block">Critiques et découvertes parfum · YouTube</span></span>
-        <button class="follow" onclick="toggleFollow(this,'demi')">Suivre</button>
-      </div>
-    </div>
+    <div id="nez-voix" style="padding-bottom:26px"></div>
   </section>
 
   <!-- ============ CONSEILS ============ -->
