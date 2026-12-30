@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ESSENCES — Le monde de la parfumerie</title>
+<meta name="description" content="ESSENCES : fiches parfums avec leurs vraies photos, notes de tête, cœur et fond, adresses à Paris avec itinéraires Plans, les nez, les conseils — et le marché des inspirés, dit comme tel.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<main>
+
+  <!-- ============ ACCUEIL ============ -->
+  <section class="view active" id="view-accueil">
+    <div class="topspace"></div>
+    <div class="pad" style="padding-bottom:0">
+      <div class="brandrow">
+        <div>
+          <div class="kicker">Le monde de la parfumerie</div>
+          <div class="brand">ESSENCES</div>
+        </div>
+        <div class="avatar">L</div>
+      </div>
+      <div class="searchbar" style="margin:16px 0 0">
+        <span>⌕</span>
+        <input type="search" placeholder="Un parfum, une note, une maison…" oninput="chercher(this.value)" aria-label="Rechercher un parfum">
+      </div>
+    </div>
+
+    <a class="hero" href="javascript:void(0)" onclick="openFiche('br540')">
+      <span class="tag">Actualité · À la une</span>
+      <h2>Baccarat Rouge 540, l’icône ambrée de Maison Francis Kurkdjian</h2>
+      <p>Dix ans après sa création, le parfum cristal continue de dominer les conversations.</p>
+      <div class="cta">Lire l’article &nbsp;→</div>
+    </a>
+
+    <div class="secttl"><h2>Nouveautés</h2><button class="more" onclick="goTab('parfums')">Tout voir</button></div>
+    <div class="nouv">
+      <a class="nc" href="javascript:void(0)" onclick="openFiche('libre')">
+        <img src="assets/libre.webp" alt="Flacon réel de Libre, Yves Saint Laurent">
+        <div class="nm">Libre</div><div class="ms">Yves Saint Laurent</div><div class="mf">Fougère fleurie</div>
+      </a>
+      <a class="nc" href="javascript:void(0)" onclick="openFiche('grisdior')">
+        <img src="assets/gris-dior.jpg" alt="Flacon réel de Gris Dior, Christian Dior">
+        <div class="nm">Gris Dior</div><div class="ms">La Collection Privée</div><div class="mf">Chypre floral</div>
+      </a>
+      <a class="nc" href="javascript:void(0)" onclick="openFiche('br540')">
+        <img src="assets/br540.jpg" alt="Flacon réel de Baccarat Rouge 540, Maison Francis Kurkdjian">
+        <div class="nm">Rouge 540</div><div class="ms">Maison F. Kurkdjian</div><div class="mf">Ambré floral</div>
+      </a>
+    </div>
+
+    <div class="secttl"><h2>Le même esprit, moins cher</h2><span class="more">Petits prix</span></div>
+    <div class="goldcard">
+      <button class="row" onclick="goTab('parfums')">
+        <span class="ic">✦</span>
+        <span><span class="t">Inspirés des grandes références</span>
+        <span class="s" style="display:block">Inspirés des icônes, dits comme tels</span></span>
+        <span class="price">dès 19 €</span>
+      </button>
+      <button class="row" onclick="goTab('conseils')">
+        <span class="ic">❧</span>
+        <span><span class="t">Décants & formats découverte</span>
+        <span class="s" style="display:block">Décants 5–10 ml, huiles de parfum</span></span>
+        <span class="price">dès 6 €</span>
+      </button>
+    </div>
+    <div class="plist" style="margin-top:14px">
+      <button class="pcard" onclick="openFiche('untold')">
+        <img src="assets/club-de-nuit-untold.jpg" alt="Flacon réel de Club de Nuit Untold, Armaf">
+        <span><span class="nm">Club de Nuit Untold</span>
+        <span class="ms" style="display:block">Armaf</span>
+        <span class="badge">Inspiré · dit comme tel</span>
+        <span class="honest" style="display:block">Inspiré du Baccarat Rouge 540 — ce n’est pas l’original</span></span>
+        <span class="pr">dès 39 €</span>
+      </button>
+      <button class="pcard" onclick="openFiche('ruby')">
+        <img src="assets/amber-oud-ruby.jpg" alt="Flacon réel de Amber Oud Ruby Edition, Al Haramain">
+        <span><span class="nm">Amber Oud Ruby</span>
+        <span class="ms" style="display:block">Al Haramain</span>
+        <span class="badge">Inspiré · dit comme tel</span>
+        <span class="honest" style="display:block">Inspiré du Baccarat Rouge 540 — ce n’est pas l’original</span></span>
+        <span class="pr">dès 45 €</span>
+      </button>
+    </div>
+
+    <div class="secttl"><h2>La tendance du moment</h2><span class="more">Édito</span></div>
+    <a class="tendance" href="javascript:void(0)" onclick="openFiche('libre')" style="margin-bottom:30px">
+      <img src="assets/libre-fleurs.webp" alt="Libre d’Yves Saint Laurent entouré de lavande et de fleur d’oranger">
+      <span class="tx" style="display:block">
+        <span class="t">Libre, la lavande qui a changé de camp</span>
+        <span class="s" style="display:block">Une fougère fleurie qui met la lavande de Provence et la fleur d’oranger du Maroc dans le même flacon — et sur toutes les peaux.</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- ============ PARFUMS ============ -->
+  <section class="view" id="view-parfums">
+    <div class="topspace"></div>
+    <div class="pagehead"><span></span><span class="ttl">Fiches parfums</span><span></span></div>
+    <div class="bigtitle">Les parfums</div>
+    <div class="sub">Les icônes des maisons et leurs inspirés, présentés au même niveau — chacun dit pour ce qu’il est.</div>
+    <div class="searchbar">
+      <span>⌕</span>
+      <input type="search" placeholder="Un parfum, une note, une maison…" oninput="renderListe(this.value)" aria-label="Rechercher dans les fiches">
+    </div>
+    <div class="plist" id="liste-parfums" style="margin-top:16px"></div>
+    <p class="fineprint">Photos : les vrais flacons, photographiés par les marques et leurs distributeurs. Prix relevés le 30 décembre 2026.</p>
+  </section>
+
+  <!-- ============ FICHE / PORTER / ADRESSES (rendus par app.js) ============ -->
+  <section class="view dark" id="view-fiche"></section>
+  <section class="view" id="view-porter"></section>
+  <section class="view" id="view-adresses"></section>
+
+  <!-- ============ LES NEZ ============ -->
+  <section class="view" id="view-nez">
+    <div class="topspace"></div>
+    <div class="pad" style="padding-bottom:0">
+      <div class="kicker">Les créateurs · Les voix</div>
+      <div class="bigtitle" style="padding:8px 0 0">Parfumeurs et influenceurs</div>
+    </div>
+    <div class="secttl"><h2>Les nez</h2><span class="more">Tous les nez</span></div>
+    <div>
+      <div class="nezcard">
+        <span class="mono">FK</span>
+        <span><span class="nn">Francis Kurkdjian</span>
+        <span class="nr" style="display:block">Maison Francis Kurkdjian · Dior</span>
+        <span class="nd" style="display:block">Fondateur de sa maison et directeur de la création parfum de Dior. Baccarat Rouge 540, Le Mâle.</span></span>
+        <button class="follow on" onclick="toggleFollow(this,'kurkdjian')">Suivi</button>
+      </div>
+      <div class="nezcard">
+        <span class="mono">DR</span>
+        <span><span class="nn">Dominique Ropion</span>
+        <span class="nr" style="display:block">Parfumeur · IFF</span>
+        <span class="nd" style="display:block">Grand nez contemporain : Portrait of a Lady (Frédéric Malle), Alien (Mugler).</span></span>
+        <button class="follow" onclick="toggleFollow(this,'ropion')">Suivre</button>
+      </div>
+      <div class="nezcard">
+        <span class="mono">CN</span>
+        <span><span class="nn">Christine Nagel</span>
+        <span class="nr" style="display:block">Parfumeur · Hermès</span>
+        <span class="nd" style="display:block">Nez d’Hermès depuis 2016 : Twilly d’Hermès, H24, Terre d’Hermès Eau Givrée.</span></span>
+        <button class="follow" onclick="toggleFollow(this,'nagel')">Suivre</button>
+      </div>
+      <div class="nezcard">
+        <span class="mono">JP</span>
+        <span><span class="nn">Jacques Polge</span>
+        <span class="nr" style="display:block">Chanel · 1978 – 2015</span>
+        <span class="nd" style="display:block">Parfumeur de Chanel près de quarante ans : Coco, Allure, Bleu de Chanel, Chance.</span></span>
+        <button class="follow" onclick="toggleFollow(this,'polge')">Suivre</button>
+      </div>
+    </div>
+    <div class="secttl"><h2>Les voix à suivre</h2><span class="more">Explorer</span></div>
+    <div style="padding-bottom:26px">
+      <div class="nezcard">
+        <span class="mono goldb">J</span>
+        <span><span class="nn">Jeremy Fragrance</span>
+        <span class="nd" style="display:block">Créateur de contenu parfum · YouTube & Instagram</span></span>
+        <button class="follow" onclick="toggleFollow(this,'jeremy')">Suivre</button>
+      </div>
+      <div class="nezcard">
+        <span class="mono goldb">D</span>
+        <span><span class="nn">Demi Rawling</span>
+        <span class="nd" style="display:block">Critiques et découvertes parfum · YouTube</span></span>
+        <button class="follow" onclick="toggleFollow(this,'demi')">Suivre</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONSEILS ============ -->
+  <section class="view" id="view-conseils">
+    <div class="topspace"></div>
+    <div class="pagehead"><span></span><span class="ttl">Conseils</span><span></span></div>
+    <div class="bigtitle">Porter, garder, choisir</div>
+    <div class="bloc" style="margin-top:18px">
+      <h3>✦&nbsp; La gestuelle juste</h3>
+      <div class="step"><span class="n">1</span><p><b>Hydratez d’abord.</b> Une peau nourrie (crème neutre) retient le parfum bien plus longtemps.</p></div>
+      <div class="step"><span class="n">2</span><p><b>Visez les points de pulsation :</b> cou, nuque, poignets, pli du coude — 2 à 3 vaporisations, pas davantage.</p></div>
+      <div class="step"><span class="n">3</span><p><b>Ne frottez jamais les poignets :</b> vous briseriez les notes de tête. Laissez sécher à l’air libre.</p></div>
+      <div class="step"><span class="n">4</span><p><b>Un voile sur les vêtements</b> prolonge le sillage jusqu’au lendemain.</p></div>
+    </div>
+    <div class="darkbloc">
+      <h3>❧&nbsp; Garder son parfum longtemps</h3>
+      <div class="consv"><span class="ic">☾</span><p><b>À l’abri de la lumière</b> — un tiroir ou son étui d’origine, jamais le rebord de fenêtre.</p></div>
+      <div class="consv"><span class="ic">❄</span><p><b>Au frais et au sec</b> — la salle de bain humide et chaude est sa pire ennemie.</p></div>
+      <div class="consv"><span class="ic">✿</span><p><b>Flacon bien fermé, jamais secoué :</b> un beau parfum se garde des années.</p></div>
+    </div>
+    <div class="bloc" style="margin-top:0">
+      <h3>◎&nbsp; Bien choisir sans se tromper</h3>
+      <p class="intro"><b>Le décant d’abord.</b> Un échantillon officiel ou un décant de 5 à 10 ml (dès 6 €) permet de vivre deux semaines avec un parfum avant le grand flacon. Testez toujours sur peau, jamais seulement sur touche : la même composition ne raconte pas la même histoire sur deux peaux.</p>
+      <p class="intro"><b>Les inspirés, en toute honnêteté.</b> Un parfum « inspiré » reprend l’architecture d’une grande référence pour une fraction du prix. Ici, ils sont toujours signalés comme tels — « inspiré de », jamais confondus avec l’original. Vérifiez l’étiquetage et l’authenticité du vendeur, surtout pour les décants.</p>
+    </div>
+    <div style="height:26px"></div>
+  </section>
+
+</main>
+
+<!-- Navigation unique : en bas, une seule fois -->
+<nav class="tabbar">
+  <button class="tab on" data-tab="accueil" onclick="goTab('accueil')"><span class="ic">⌂</span>Accueil<span class="dot"></span></button>
+  <button class="tab" data-tab="parfums" onclick="goTab('parfums')"><span class="ic">✦</span>Parfums<span class="dot"></span></button>
+  <button class="tab" data-tab="adresses" onclick="goTab('adresses')"><span class="ic">◎</span>Adresses<span class="dot"></span></button>
+  <button class="tab" data-tab="nez" onclick="goTab('nez')"><span class="ic">❧</span>Les nez<span class="dot"></span></button>
+  <button class="tab" data-tab="conseils" onclick="goTab('conseils')"><span class="ic">☰</span>Conseils<span class="dot"></span></button>
+</nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
