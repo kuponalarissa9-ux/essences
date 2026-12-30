@@ -28,7 +28,7 @@ const PARFUMS = [
     alternatives: ['untold', 'ruby'],
     achats: [
       { mono: 'K', nom: 'Boutique officielle MFK', detail: 'franciskurkdjian.com · Échantillons offerts', prix: '265 €', url: 'https://www.franciskurkdjian.com/int-fr/p/baccarat-rouge-540-eau-de-parfum-RA12231.html' },
-      { mono: 'S', nom: 'Sephora', detail: 'sephora.fr · Retrait en boutique 2 h', prix: '265 €', url: 'https://maps.apple.com/?q=Sephora+Paris' },
+      { mono: 'S', nom: 'Sephora', detail: 'sephora.fr · Retrait en boutique 2 h', prix: '269 €', url: 'https://www.sephora.fr/p/baccarat-rouge-540---eau-de-parfum-P10017462.html' },
       { mono: 'M', nom: 'Marionnaud', detail: 'marionnaud.fr · Livraison offerte dès 60 €', prix: '265 €', url: 'https://maps.apple.com/?q=Marionnaud+Paris' }
     ],
     sentir: 'paris540'
@@ -57,7 +57,7 @@ const PARFUMS = [
     alternatives: [],
     achats: [
       { mono: 'Y', nom: 'Boutique officielle YSL Beauté', detail: 'yslbeauty.fr · Livraison offerte dès 50 €', prix: '125 €', url: 'https://www.yslbeauty.fr/parfums/parfum-femme/libre/libre-eau-de-parfum/WW-50424YSL.html' },
-      { mono: 'S', nom: 'Sephora', detail: 'sephora.fr · Retrait en boutique 2 h', prix: '125 €', url: 'https://maps.apple.com/?q=Sephora+Paris' }
+      { mono: 'S', nom: 'Sephora', detail: 'sephora.fr · Retrait en boutique 2 h', prix: '125 €', url: 'https://www.sephora.fr/p/libre---eau-de-parfum-483045.html' }
     ],
     sentir: 'grandsmagasins'
   },
